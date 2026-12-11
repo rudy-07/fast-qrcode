@@ -48,11 +48,14 @@ impl Mode {
     #[inline(always)]
     pub const fn payload_bits(self, byte_len: usize) -> usize {
         match self {
-            Mode::Numeric => (byte_len / 3) * 10 + match byte_len % 3 {
-                1 => 4,
-                2 => 7,
-                _ => 0,
-            },
+            Mode::Numeric => {
+                (byte_len / 3) * 10
+                    + match byte_len % 3 {
+                        1 => 4,
+                        2 => 7,
+                        _ => 0,
+                    }
+            }
             Mode::Alphanumeric => (byte_len / 2) * 11 + (byte_len % 2) * 6,
             Mode::Byte => byte_len * 8,
         }
@@ -278,7 +281,8 @@ pub fn create_data(
                 match chunk.data.len() - i {
                     1 => buf.put((chunk.data[i] - b'0') as u32, 4),
                     2 => {
-                        let v = (chunk.data[i] - b'0') as u32 * 10 + (chunk.data[i + 1] - b'0') as u32;
+                        let v =
+                            (chunk.data[i] - b'0') as u32 * 10 + (chunk.data[i + 1] - b'0') as u32;
                         buf.put(v, 7);
                     }
                     _ => {}

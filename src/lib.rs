@@ -7,7 +7,9 @@ use rayon::prelude::*;
 
 use crate::core::encoder::create_data as create_data_core;
 use crate::core::matrix::build_matrix as build_matrix_core;
-use crate::core::reed_solomon::{generator_polynomial, rs_encode as rs_encode_core, rs_encode_with_gen};
+use crate::core::reed_solomon::{
+    generator_polynomial, rs_encode as rs_encode_core, rs_encode_with_gen,
+};
 use crate::core::render::{render_ascii, render_png, render_svg};
 use crate::core::tables::ErrorCorrection;
 

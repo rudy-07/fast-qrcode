@@ -159,7 +159,11 @@ pub fn render_ascii(modules: &[u8], size: usize, border: usize, invert: bool) ->
         } else {
             false
         };
-        if invert { !dark } else { dark }
+        if invert {
+            !dark
+        } else {
+            dark
+        }
     };
 
     let mut r = 0isize;
