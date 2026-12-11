@@ -1,0 +1,19 @@
+[package]
+name = "fast_qrcode"
+version = "0.1.0"
+edition = "2021"
+description = "Drop-in, Rust-accelerated QR code generator for Python via PyO3"
+license = "Apache-2.0"
+repository = "https://github.com/rudy-07/fast-qrcode"
+readme = "README.md"
+keywords = ["qrcode", "qr", "python", "pyo3", "rust"]
+categories = ["encoding", "multimedia::images"]
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module"] }
+miniz_oxide = "0.8"
+rayon = "1.10"
