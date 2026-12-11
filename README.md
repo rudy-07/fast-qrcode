@@ -32,6 +32,10 @@ flowchart LR
 
 ## Installation
 
+```bash
+pip install fast-qrcode-py
+```
+
 ### From source (requires Rust and Python 3.9+)
 
 ```bash
