@@ -39,7 +39,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install maturin "qrcode[pil]" pytest
-      - name: Build release extension
-        run: maturin develop --release
+      - name: Build and install release wheel
+        run: |
+          maturin build --release --out dist
+          python -m pip install --no-index --find-links dist fast-qrcode-py
       - name: Run Python parity tests
         run: pytest tests/
