@@ -108,8 +108,8 @@ pub fn render_png(modules: &[u8], size: usize, box_size: usize, border: usize) -
     for r in 0..size {
         row_buf.copy_from_slice(&white_row);
         let mod_row = &modules[r * size..(r + 1) * size];
-        for c in 0..size {
-            if mod_row[c] != 0 {
+        for (c, &m) in mod_row.iter().enumerate().take(size) {
+            if m != 0 {
                 // Dark module -> bit 0 in 1-bit grayscale
                 let x_start = (c + border) * box_size;
                 let x_end = x_start + box_size;
@@ -149,7 +149,7 @@ pub fn render_png(modules: &[u8], size: usize, box_size: usize, border: usize) -
 /// Render QR matrix as Unicode half-block ASCII art (matching `qrcode.QRCode.print_ascii`).
 pub fn render_ascii(modules: &[u8], size: usize, border: usize, invert: bool) -> String {
     let total = size + 2 * border;
-    let mut out = String::with_capacity((total + 1) * ((total + 1) / 2) * 3);
+    let mut out = String::with_capacity((total + 1) * total.div_ceil(2) * 3);
 
     let is_dark = |r: isize, c: isize| -> bool {
         let rr = r - (border as isize);

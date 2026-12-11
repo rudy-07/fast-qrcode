@@ -93,6 +93,7 @@ fn make_matrix(
 }
 
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
 #[pyo3(signature = (data, error_correction=0, version=None, box_size=10, border=4, optimize=20, mask_pattern=None))]
 fn make_svg<'py>(
     py: Python<'py>,
@@ -116,6 +117,7 @@ fn make_svg<'py>(
 }
 
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
 #[pyo3(signature = (data, error_correction=0, version=None, box_size=10, border=4, optimize=20, mask_pattern=None))]
 fn make_png<'py>(
     py: Python<'py>,
@@ -139,6 +141,7 @@ fn make_png<'py>(
 }
 
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
 #[pyo3(signature = (data, error_correction=0, version=None, border=4, invert=false, optimize=20, mask_pattern=None))]
 fn make_ascii(
     py: Python<'_>,
@@ -160,6 +163,7 @@ fn make_ascii(
 }
 
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
 #[pyo3(signature = (items, error_correction=0, version=None, box_size=10, border=4, optimize=20, mask_pattern=None))]
 fn make_batch_png<'py>(
     py: Python<'py>,
@@ -189,6 +193,7 @@ fn make_batch_png<'py>(
 }
 
 #[pyfunction]
+#[allow(clippy::too_many_arguments)]
 #[pyo3(signature = (items, error_correction=0, version=None, box_size=10, border=4, optimize=20, mask_pattern=None))]
 fn make_batch_svg<'py>(
     py: Python<'py>,

@@ -1,6 +1,7 @@
 //! QR code mask patterns (0..=7) and ISO 18004 N1-N4 penalty scoring.
 
 #[inline(always)]
+#[allow(clippy::manual_is_multiple_of)]
 pub const fn mask_bit(mask: u8, r: usize, c: usize) -> bool {
     match mask {
         0 => (r + c) & 1 == 0,
